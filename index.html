@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار شامل - Unit 1: Good Morning | Super Goal 1</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-light: #14b8a6;
+      --primary-bg: #f0fdfa;
+      --accent: #f59e0b;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --card: #ffffff;
+      --bg: #f1f5f9;
+      --correct: #16a34a;
+      --correct-bg: #dcfce7;
+      --wrong: #dc2626;
+      --wrong-bg: #fee2e2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ecfdf5 0%, #f1f5f9 50%, #e0f2fe 100%);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 20px 12px 60px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #0f766e, #0d9488, #0284c7);
+      color: white;
+      padding: 36px 28px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(15, 118, 110, 0.25);
+      margin-bottom: 24px;
+    }
+    .hero .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      backdrop-filter: blur(4px);
+    }
+    .hero h1 { font-size: 1.9rem; margin-bottom: 8px; }
+    .hero p { font-size: 1rem; opacity: 0.95; }
+
+    .student-box {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .student-box label { font-weight: 700; color: var(--primary); }
+    .student-box input {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 14px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      transition: 0.2s;
+    }
+    .student-box input:focus { border-color: var(--primary-light); }
+
+    /* Sections */
+    .section {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 26px 24px;
+      margin-bottom: 26px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      border-top: 5px solid var(--primary);
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed var(--border);
+    }
+    .section-header h2 {
+      color: var(--primary);
+      font-size: 1.35rem;
+    }
+    .section-header .pts {
+      background: var(--primary-bg);
+      color: var(--primary);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .sub-title {
+      background: #f8fafc;
+      border-right: 4px solid var(--accent);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      color: #334155;
+      margin: 20px 0 12px;
+      font-size: 1rem;
+    }
+
+    /* Reading Passage */
+    .passage {
+      direction: ltr;
+      text-align: left;
+      background: #fffbeb;
+      border: 2px solid #fde68a;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: #1f2937;
+    }
+    .passage h3 {
+      color: #b45309;
+      margin-bottom: 8px;
+      font-size: 1.15rem;
+    }
+
+    /* Question Card */
+    .q-card {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      transition: 0.25s;
+    }
+    .q-card.correct-card {
+      background: var(--correct-bg);
+      border-color: var(--correct);
+    }
+    .q-card.wrong-card {
+      background: var(--wrong-bg);
+      border-color: var(--wrong);
+    }
+    .q-text {
+      font-weight: 600;
+      margin-bottom: 10px;
+      direction: ltr;
+      text-align: left;
+      font-size: 1.02rem;
+    }
+    .q-text-ar {
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 0.96rem;
+      color: #334155;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      direction: ltr;
+    }
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      border: 1.5px solid var(--border);
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.96rem;
+    }
+    .opt-label:hover {
+      border-color: var(--primary-light);
+      background: var(--primary-bg);
+    }
+    .opt-label input { accent-color: var(--primary); cursor: pointer; }
+
+    .text-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      direction: ltr;
+      text-align: left;
+      outline: none;
+    }
+    .text-input:focus { border-color: var(--primary); }
+
+    textarea.writing-area {
+      width: 100%;
+      min-height: 110px;
+      padding: 14px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 1rem;
+      direction: ltr;
+      text-align: left;
+      resize: vertical;
+      font-family: inherit;
+    }
+
+    .feedback {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: none;
+    }
+    .feedback.ok { color: var(--correct); display: block; }
+    .feedback.no { color: var(--wrong); display: block; }
+
+    /* Buttons */
+    .actions {
+      text-align: center;
+      margin: 26px 0;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 14px 34px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0f766e, #0284c7);
+      color: white;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.3);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-secondary {
+      background: white;
+      color: var(--text);
+      border: 2px solid var(--border);
+    }
+    .btn-secondary:hover { background: #f8fafc; }
+
+    /* Result Box */
+    #resultBox {
+      display: none;
+      background: white;
+      border-radius: 20px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.12);
+      border: 3px solid var(--primary);
+      margin-top: 24px;
+    }
+    .score-circle {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: white;
+      background: linear-gradient(135deg, #0f766e, #14b8a6);
+      box-shadow: 0 8px 22px rgba(20, 184, 166, 0.35);
+    }
+    .score-circle span { font-size: 0.9rem; font-weight: 600; opacity: 0.9; }
+    .grade-msg { font-size: 1.25rem; font-weight: 700; margin-bottom: 10px; }
+    .mistakes-summary {
+      text-align: right;
+      background: #fff1f2;
+      border: 1.5px solid #fecdd3;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-top: 18px;
+      display: none;
+    }
+    .mistakes-summary h3 { color: #be123c; margin-bottom: 8px; }
+    .mistakes-summary ul { padding-right: 20px; }
+    .mistakes-summary li { margin-bottom: 6px; font-size: 0.95rem; }
+
+    .note {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="hero">
+    <div class="badge">🍃 Super Goal 1 • Unit 1</div>
+    <h1>Good Morning! — الاختبار الشامل التفاعلي</h1>
+    <p>شامل لجميع المهارات: التعبير (Writing) • القطعة الخارجية (Reading) • القواعد (Grammar) • الكلمات والإملاء (Vocabulary & Orthography)</p>
+  </div>
+
+  <div class="student-box">
+    <label for="studentName">اسم الطالبة:</label>
+    <input type="text" id="studentName" placeholder="اكتبي اسمك هنا قبل البدء..." />
+  </div>
+
+  <form id="examForm">
+
+    <!-- Question 1: Writing -->
+    <div class="section">
+      <div class="section-header">
+        <h2>السؤال الأول 🍃: التعبير (Writing)</h2>
+        <span class="pts">5 درجات (تصحيح تلقائي) + تدريب حر</span>
+      </div>
+
+      <div class="sub-title">أ) اختاري الكتابة الصحيحة حسب قواعد الترقيم والحروف الكبيرة (Capitalization & Punctuation):</div>
+      <div id="writing-mcq"></div>
+
+      <div class="sub-title">ب) تدريب حر (لا يُحتسب ضمن الدرجة التلقائية — راجعيه مع النموذج بعد التسليم):</div>
+      <p class="q-text-ar">اكتبي 4 جمل قصيرة تعرفين فيها عن نفسك (تحية، اسمك، من أين أنتِ، واسم صديقتك المقربة):</p>
+      <textarea class="writing-area" id="freeWriting" placeholder="Example: Good morning. My name is Sara. I am from Jeddah. My best friend is Nora."></textarea>
+      <div class="note" id="writingModel" style="display:none;">
+        <strong>نموذج إجابة مقترح (تأكدي من الحرف الكبير في بداية الجملة والأسماء والمدن، والنقطة في النهاية):</strong><br>
+        <span dir="ltr" style="display:inline-block; margin-top:4px;">
+          Good morning. My name is Sara. I am from Riyadh. My best friend is Nora. I am a new student.
+        </span>
+      </div>
+    </div>
+
+    <!-- Question 2: Reading -->
+    <div class="section">
+      <div class="section-header">
+        <h2>السؤال الثاني 🍃: القطعة الخارجية (Reading)</h2>
+        <span class="pts">6 درجات</span>
+      </div>
+
+      <div class="passage">
+        <h3>A New School Day</h3>
+        <p>
+          Good morning! My name is Laila. My friends call me Lily. I am from Abha, and I am a new student at Al-Noor School.
+          My father is a director, and my mother is a teacher. Today is my first day in class.
+          Ms. Huda is my English teacher. She is very nice. My best friend is Reem. She is my neighbor, too.
+          I am very excited to meet my new classmates!
+        </p>
+      </div>
+
+      <div id="reading-questions"></div>
+    </div>
+
+    <!-- Question 3: Grammar -->
+    <div class="section">
+      <div class="section-header">
+        <h2>السؤال الثالث 🍃: القواعد (Grammar)</h2>
+        <span class="pts">16 درجة</span>
+      </div>
+
+      <div class="sub-title">أ) اختاري الإجابة الصحيحة (am / is / are • my / your / his / her • What / Where / How • الألقاب):</div>
+      <div id="grammar-mcq"></div>
+
+      <div class="sub-title">ب) أكملي الفراغ بالفعل المساعد المناسب (am / is / are):</div>
+      <div id="grammar-fill"></div>
+
+      <div class="sub-title">ج) رتبي الكلمات لتكوين جملة أو سؤال صحيح:</div>
+      <div id="grammar-unscramble"></div>
+
+      <div class="sub-title">د) صححي الخطأ في الجمل التالية (اكتبي الكلمة الصحيحة فقط أو الجملة كاملة):</div>
+      <div id="grammar-error"></div>
+    </div>
+
+    <!-- Question 4: Vocabulary & Orthography -->
+    <div class="section">
+      <div class="section-header">
+        <h2>السؤال الرابع 🍃: الكلمات والإملاء (Vocabulary & Orthography)</h2>
+        <span class="pts">13 درجة</span>
+      </div>
+
+      <div class="sub-title">أ) اختاري المعنى أو الرد أو الأداة المناسبة:</div>
+      <div id="vocab-mcq"></div>
+
+      <div class="sub-title">ب) الإملاء (Orthography): اختاري الكلمة المكتوبة بشكل صحيح:</div>
+      <div id="spelling-mcq"></div>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-primary">✅ إنهاء الاختبار وعرض النتيجة والأخطاء</button>
+      <button type="button" class="btn btn-secondary" onclick="resetExam()">🔄 إعادة المحاولة</button>
+    </div>
+  </form>
+
+  <div id="resultBox">
+    <div class="score-circle" id="scoreCircle">
+      <div id="scoreText">0/40</div>
+      <span id="percentText">0%</span>
+    </div>
+    <div id="studentResultName" style="font-weight:700; color:var(--primary); margin-bottom:6px;"></div>
+    <div class="grade-msg" id="gradeMsg"></div>
+    <p id="gradeDetail" style="color:var(--muted);"></p>
+    <div class="mistakes-summary" id="mistakesSummary">
+      <h3>📌 ملخص الأخطاء التي تحتاج إلى مراجعة:</h3>
+      <ul id="mistakesList"></ul>
+    </div>
+  </div>
+</div>
+
+<script>
+  const data = {
+    writingMcq: [
+      {
+        id: "w1",
+        q: "1. Choose the correct sentence:",
+        opts: ["where are you from.", "Where are you from?", "where are you from?", "Where are you from."],
+        ans: "Where are you from?"
+      },
+      {
+        id: "w2",
+        q: "2. Choose the correct sentence:",
+        opts: ["my name is ali.", "My name is ali.", "My name is Ali.", "my name is Ali"],
+        ans: "My name is Ali."
+      },
+      {
+        id: "w3",
+        q: "3. Choose the correct sentence:",
+        opts: ["I am from jeddah.", "i am from Jeddah.", "I am from Jeddah.", "I am from Jeddah?"],
+        ans: "I am from Jeddah."
+      },
+      {
+        id: "w4",
+        q: "4. Choose the correct greeting with a title:",
+        opts: ["Hello, Ms. Jones.", "Hello, ms jones", "hello, Ms. jones.", "Hello Ms. Jones?"],
+        ans: "Hello, Ms. Jones."
+      },
+      {
+        id: "w5",
+        q: "5. Choose the correct question order:",
+        opts: ["You are a new student?", "Are you a new student?", "Are a new student you?", "Is you a new student?"],
+        ans: "Are you a new student?"
+      }
+    ],
+
+    reading: [
+      {
+        id: "r1",
+        q: "1. Laila is from Jeddah.",
+        opts: ["yes", "no"],
+        ans: "no"
+      },
+      {
+        id: "r2",
+        q: "2. Her friends call her Lily.",
+        opts: ["yes", "no"],
+        ans: "yes"
+      },
+      {
+        id: "r3",
+        q: "3. Her father is a teacher.",
+        opts: ["yes", "no"],
+        ans: "no"
+      },
+      {
+        id: "r4",
+        q: "4. Ms. Huda is her English teacher.",
+        opts: ["yes", "no"],
+        ans: "yes"
+      },
+      {
+        id: "r5",
+        q: "5. Who is Laila's best friend?",
+        opts: ["Huda", "Reem", "Sara", "Nora"],
+        ans: "Reem"
+      },
+      {
+        id: "r6",
+        q: "6. How does Laila feel today?",
+        opts: ["terrible", "starving", "excited", "sorry"],
+        ans: "excited"
+      }
+    ],
+
+    grammarMcq: [
+      {
+        id: "gm1",
+        q: "1. I am Reem. ______ last name is Salem.",
+        opts: ["My", "His", "Her", "Your"],
+        ans: "My"
+      },
+      {
+        id: "gm2",
+        q: "2. This is my brother. ______ name is Majid.",
+        opts: ["My", "His", "Her", "Your"],
+        ans: "His"
+      },
+      {
+        id: "gm3",
+        q: "3. She is my neighbor. ______ name is Lina.",
+        opts: ["My", "His", "Her", "Your"],
+        ans: "Her"
+      },
+      {
+        id: "gm4",
+        q: "4. You are new here. What is ______ name?",
+        opts: ["my", "his", "her", "your"],
+        ans: "your"
+      },
+      {
+        id: "gm5",
+        q: "5. ______ are you from? — I'm from Dammam.",
+        opts: ["What", "Where", "How", "Who"],
+        ans: "Where"
+      },
+      {
+        id: "gm6",
+        q: "6. ______ is your name? — My name is Huda.",
+        opts: ["What", "Where", "How", "Are"],
+        ans: "What"
+      },
+      {
+        id: "gm7",
+        q: "7. ______ are you? — Fine, thanks.",
+        opts: ["What", "Where", "How", "Is"],
+        ans: "How"
+      },
+      {
+        id: "gm8",
+        q: "8. We use ( ______ ) for a married woman.",
+        opts: ["Mr.", "Mrs.", "Miss", "Ms."],
+        ans: "Mrs."
+      }
+    ],
+
+    grammarFill: [
+      { id: "gf1", q: "1. I ______ from Tabuk.", ans: "am" },
+      { id: "gf2", q: "2. Huda ______ a teacher.", ans: "is" },
+      { id: "gf3", q: "3. Saad and Fahd ______ brothers.", ans: "are" },
+      { id: "gf4", q: "4. ______ they your classmates?", ans: "Are" }
+    ],
+
+    grammarUnscramble: [
+      {
+        id: "gu1",
+        q: "1. name / your / What / is / ?",
+        opts: [
+          "What is your name?",
+          "Is what your name?",
+          "Your name is what?",
+          "What your name is?"
+        ],
+        ans: "What is your name?"
+      },
+      {
+        id: "gu2",
+        q: "2. am / new / a / I / student / .",
+        opts: [
+          "I new am a student.",
+          "I am a new student.",
+          "Am I a new student.",
+          "A student new I am."
+        ],
+        ans: "I am a new student."
+      }
+    ],
+
+    grammarError: [
+      {
+        id: "ge1",
+        q: "1. She are my friend. (اختاري التصحيح الصحيح)",
+        opts: ["She is my friend.", "She am my friend.", "Her is my friend."],
+        ans: "She is my friend."
+      },
+      {
+        id: "ge2",
+        q: "2. Are you a teacher? Yes, I is. (اختاري التصحيح الصحيح)",
+        opts: ["Yes, I am.", "Yes, I are.", "Yes, you is."],
+        ans: "Yes, I am."
+      }
+    ],
+
+    vocabMcq: [
+      {
+        id: "v1",
+        q: "1. It is 7:00 a.m. What do you say?",
+        opts: ["Good morning.", "Good night.", "Good evening.", "Goodbye."],
+        ans: "Good morning."
+      },
+      {
+        id: "v2",
+        q: "2. You are going to bed. What do you say?",
+        opts: ["Good afternoon.", "Good evening.", "Good night.", "How's it going?"],
+        ans: "Good night."
+      },
+      {
+        id: "v3",
+        q: "3. How are you? —",
+        opts: ["Not bad.", "I'm from Abha.", "My name is Ali.", "Nice to meet you."],
+        ans: "Not bad."
+      },
+      {
+        id: "v4",
+        q: "4. Nice to meet you. —",
+        opts: ["See you later.", "Nice to meet you, too.", "I'm sorry.", "Thank you."],
+        ans: "Nice to meet you, too."
+      },
+      {
+        id: "v5",
+        q: "5. We cut paper with ______.",
+        opts: ["an eraser", "scissors", "a pencil", "a notebook"],
+        ans: "scissors"
+      },
+      {
+        id: "v6",
+        q: "6. We erase with ______.",
+        opts: ["a pen", "an eraser", "paints", "a crayon"],
+        ans: "an eraser"
+      },
+      {
+        id: "v7",
+        q: "7. The word 'starving' means:",
+        opts: ["متحمس", "جائع جداً", "سيئ جداً", "رائع"],
+        ans: "جائع جداً"
+      },
+      {
+        id: "v8",
+        q: "8. The word 'colleagues' means:",
+        opts: ["زملاء الصف", "زملاء العمل", "الجيران", "المديرون"],
+        ans: "زملاء العمل"
+      }
+    ],
+
+    spellingMcq: [
+      { id: "s1", q: "1. (طالب)", opts: ["studint", "student", "steudent", "stodent"], ans: "student" },
+      { id: "s2", q: "2. (مدير المدرسة)", opts: ["prinsipal", "prencipal", "principal", "princpal"], ans: "principal" },
+      { id: "s3", q: "3. (مطعم)", opts: ["resturant", "restaurant", "restorant", "resterant"], ans: "restaurant" },
+      { id: "s4", q: "4. (جار)", opts: ["nieghbor", "neighbor", "neghbor", "nighbor"], ans: "neighbor" },
+      { id: "s5", q: "5. (رائع)", opts: ["wonderful", "wonderfull", "wunderful", "wondreful"], ans: "wonderful" }
+    ]
+  };
+
+  function renderMcq(list, containerId, sectionLabel) {
+    const container = document.getElementById(containerId);
+    list.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "q-card";
+      card.id = `card-${item.id}`;
+      card.dataset.label = `${sectionLabel}: ${item.q}`;
+      card.dataset.ans = item.ans;
+
+      let optsHtml = item.opts.map(opt => `
+        <label class="opt-label">
+          <input type="radio" name="${item.id}" value="${opt}">
+          <span>${opt}</span>
+        </label>
+      `).join("");
+
+      card.innerHTML = `
+        <div class="q-text">${item.q}</div>
+        <div class="options">${optsHtml}</div>
+        <div class="feedback" id="fb-${item.id}"></div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  function renderFill(list, containerId, sectionLabel) {
+    const container = document.getElementById(containerId);
+    list.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "q-card";
+      card.id = `card-${item.id}`;
+      card.dataset.label = `${sectionLabel}: ${item.q}`;
+      card.dataset.ans = item.ans;
+      card.innerHTML = `
+        <div class="q-text">${item.q}</div>
+        <input type="text" class="text-input" name="${item.id}" id="input-${item.id}" placeholder="Write am / is / are...">
+        <div class="feedback" id="fb-${item.id}"></div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  renderMcq(data.writingMcq, "writing-mcq", "Writing");
+  renderMcq(data.reading, "reading-questions", "Reading");
+  renderMcq(data.grammarMcq, "grammar-mcq", "Grammar");
+  renderFill(data.grammarFill, "grammar-fill", "Grammar Fill");
+  renderMcq(data.grammarUnscramble, "grammar-unscramble", "Unscramble");
+  renderMcq(data.grammarError, "grammar-error", "Error Correction");
+  renderMcq(data.vocabMcq, "vocab-mcq", "Vocabulary");
+  renderMcq(data.spellingMcq, "spelling-mcq", "Orthography");
+
+  const allMcq = [
+    ...data.writingMcq,
+    ...data.reading,
+    ...data.grammarMcq,
+    ...data.grammarUnscramble,
+    ...data.grammarError,
+    ...data.vocabMcq,
+    ...data.spellingMcq
+  ];
+
+  document.getElementById("examForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    let score = 0;
+    const total = allMcq.length + data.grammarFill.length;
+    const mistakes = [];
+
+    // Grade MCQ
+    allMcq.forEach(item => {
+      const card = document.getElementById(`card-${item.id}`);
+      const fb = document.getElementById(`fb-${item.id}`);
+      const selected = document.querySelector(`input[name="${item.id}"]:checked`);
+      card.classList.remove("correct-card", "wrong-card");
+
+      if (selected && selected.value === item.ans) {
+        score++;
+        card.classList.add("correct-card");
+        fb.className = "feedback ok";
+        fb.textContent = "✅ إجابة صحيحة! أحسنتِ.";
+      } else {
+        card.classList.add("wrong-card");
+        fb.className = "feedback no";
+        const userAns = selected ? selected.value : "لم تتم الإجابة";
+        fb.textContent = `❌ إجابتك: (${userAns}) — الإجابة الصحيحة: ${item.ans}`;
+        mistakes.push(`${item.q} ← الإجابة الصحيحة: <strong>${item.ans}</strong>`);
+      }
+    });
+
+    // Grade Fill-in-the-blank
+    data.grammarFill.forEach(item => {
+      const card = document.getElementById(`card-${item.id}`);
+      const fb = document.getElementById(`fb-${item.id}`);
+      const val = document.getElementById(`input-${item.id}`).value.trim();
+      card.classList.remove("correct-card", "wrong-card");
+
+      if (val.toLowerCase() === item.ans.toLowerCase()) {
+        score++;
+        card.classList.add("correct-card");
+        fb.className = "feedback ok";
+        fb.textContent = "✅ إجابة صحيحة! أحسنتِ.";
+      } else {
+        card.classList.add("wrong-card");
+        fb.className = "feedback no";
+        fb.textContent = `❌ إجابتك: (${val || "فارغ"}) — الإجابة الصحيحة: ${item.ans}`;
+        mistakes.push(`${item.q} ← الإجابة الصحيحة: <strong>${item.ans}</strong>`);
+      }
+    });
+
+    // Show Writing Model
+    document.getElementById("writingModel").style.display = "block";
+
+    // Display Result
+    const percent = Math.round((score / total) * 100);
+    const name = document.getElementById("studentName").value.trim() || "بطلة اللغة الإنجليزية";
+    document.getElementById("studentResultName").textContent = `الطالبة: ${name}`;
+    document.getElementById("scoreText").textContent = `${score}/${total}`;
+    document.getElementById("percentText").textContent = `${percent}%`;
+
+    const msgEl = document.getElementById("gradeMsg");
+    const detailEl = document.getElementById("gradeDetail");
+    const circle = document.getElementById("scoreCircle");
+
+    if (percent >= 90) {
+      msgEl.textContent = "ممتازة جداً! أداء رائع 🌟";
+      detailEl.textContent = "أنتِ مستعدة تماماً لاختبار الوحدة الأولى.";
+      circle.style.background = "linear-gradient(135deg, #16a34a, #22c55e)";
+    } else if (percent >= 75) {
+      msgEl.textContent = "جيد جداً! 👏";
+      detailEl.textContent = "أداء جميل جداً، راجعي الأخطاء القليلة بالأسفل لتصلي للعلامة الكاملة.";
+      circle.style.background = "linear-gradient(135deg, #0f766e, #14b8a6)";
+    } else if (percent >= 60) {
+      msgEl.textContent = "جيد، وتحتاجين مراجعة بسيطة 💪";
+      detailEl.textContent = "راجعي الأخطاء المحددة بالأسفل وحاولي مرة أخرى.";
+      circle.style.background = "linear-gradient(135deg, #d97706, #f59e0b)";
+    } else {
+      msgEl.textContent = "يحتاج إلى مراجعة إضافية 📚";
+      detailEl.textContent = "لا تقلقي! راجعي مذكرة الوحدة والأخطاء الموضحة بالأسفل وأعيدي الاختبار.";
+      circle.style.background = "linear-gradient(135deg, #dc2626, #ef4444)";
+    }
+
+    const mistakesSummary = document.getElementById("mistakesSummary");
+    const mistakesList = document.getElementById("mistakesList");
+    mistakesList.innerHTML = "";
+    if (mistakes.length > 0) {
+      mistakes.forEach(m => {
+        const li = document.createElement("li");
+        li.innerHTML = m;
+        mistakesList.appendChild(li);
+      });
+      mistakesSummary.style.display = "block";
+    } else {
+      mistakesSummary.style.display = "none";
+    }
+
+    const resultBox = document.getElementById("resultBox");
+    resultBox.style.display = "block";
+    resultBox.scrollIntoView({ behavior: "smooth" });
+  });
+
+  function resetExam() {
+    document.getElementById("examForm").reset();
+    document.querySelectorAll(".q-card").forEach(c => c.classList.remove("correct-card", "wrong-card"));
+    document.querySelectorAll(".feedback").forEach(f => { f.className = "feedback"; f.textContent = ""; });
+    document.getElementById("resultBox").style.display = "none";
+    document.getElementById("writingModel").style.display = "none";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+</script>
+
+</body>
+</html>
